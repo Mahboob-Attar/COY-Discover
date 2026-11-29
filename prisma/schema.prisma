@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id
+  name      String
+  age       Int
+  photo     String
+  bio       String
+  location  String
+  /// JSON-encoded string[]; SQLite has no array type. Parsed in the repository layer.
+  interests String
+  createdAt DateTime @default(now())
+
+  swipesMade     Swipe[] @relation("SwipesMade")
+  swipesReceived Swipe[] @relation("SwipesReceived")
+  matchesAsA     Match[] @relation("MatchUserA")
+  matchesAsB     Match[] @relation("MatchUserB")
+}
+
+model Swipe {
+  id           String   @id @default(cuid())
+  swiperId     String
+  targetUserId String
+  /// "LIKE" or "PASS". SQLite has no native enum, so this is validated by Zod and typed in the service layer.
+  action       String
+  createdAt    DateTime @default(now())
+
+  swiper     User @relation("SwipesMade", fields: [swiperId], references: [id], onDelete: Cascade)
+  targetUser User @relation("SwipesReceived", fields: [targetUserId], references: [id], onDelete: Cascade)
+
+  @@unique([swiperId, targetUserId])
+  @@index([targetUserId, action])
+}
+
+model Match {
+  id        String   @id @default(cuid())
+  /// Always the lexicographically smaller user id, so (A,B) and (B,A) cannot both exist.
+  userAId   String
+  userBId   String
+  createdAt DateTime @default(now())
+
+  userA User @relation("MatchUserA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB User @relation("MatchUserB", fields: [userBId], references: [id], onDelete: Cascade)
+
+  @@unique([userAId, userBId])
+  @@index([userBId])
+  @@index([createdAt])
+}

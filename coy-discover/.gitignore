@@ -1,0 +1,27 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+next-env.d.ts
+
+# prisma / database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+src/generated
+
+# env (keep the example file)
+.env
+.env.*.local
+!.env.example
+
+# tests / tooling
+coverage
+*.tsbuildinfo
+
+# misc
+.DS_Store
+npm-debug.log*

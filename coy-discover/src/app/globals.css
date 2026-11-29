@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-ink: #1d1530;
+  --color-ink-soft: #62587a;
+  --color-paper: #f6f2f7;
+  --color-line: #e5dde9;
+  --color-rose: #e8456b;
+  --color-rose-deep: #c92f56;
+  --color-blush: #ffe4ec;
+  --color-pass: #5f6b85;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #e9e2ee;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 2px;
+}
+
+/* A little depth for the phone-width column when viewed on a desktop. */
+.app-column {
+  box-shadow:
+    0 0 0 1px rgb(29 21 48 / 0.06),
+    0 24px 60px -24px rgb(29 21 48 / 0.35);
+}
