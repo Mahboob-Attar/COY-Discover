@@ -1,12 +1,4 @@
-## 🎥 Project Demo – Coy Discover
-
-<iframe src="https://drive.google.com/file/d/1yiFmnrGyeH9OtkfWYAhss0uPLjOgxeNm/preview"
-        width="100%"
-        height="480"
-        allow="autoplay"
-        allowfullscreen>
-</iframe>
-
+# Coy Discover
 A swipe-based discovery tab, built as a standalone app for the Coy SDE Intern assignment (Part B).
 
 You see one profile at a time. Swipe right to like, left to pass. If the other person has already liked you, it is a match. If they have not, **nobody ever finds out**. That privacy rule is the point of the product, so it is enforced on the server, not just hidden in the UI.
