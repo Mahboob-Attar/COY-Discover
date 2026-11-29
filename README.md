@@ -1,4 +1,11 @@
-# Coy Discover
+## 🎥 Project Demo – Coy Discover
+
+<iframe src="https://drive.google.com/file/d/1yiFmnrGyeH9OtkfWYAhss0uPLjOgxeNm/preview"
+        width="100%"
+        height="480"
+        allow="autoplay"
+        allowfullscreen>
+</iframe>
 
 A swipe-based discovery tab, built as a standalone app for the Coy SDE Intern assignment (Part B).
 
